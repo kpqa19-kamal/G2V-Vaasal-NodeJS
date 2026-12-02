@@ -1,0 +1,7 @@
+.venv/
+vaasal.db
+__pycache__/
+*.pyc
+uploads/
+*.db-wal
+*.db-shm

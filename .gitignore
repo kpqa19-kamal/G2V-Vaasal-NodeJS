@@ -1,0 +1,17 @@
+# local configuration / secrets
+messaging.env
+.env
+*.env
+# databases and backups (contain user data)
+*.db
+*.db-wal
+*.db-shm
+*.db.*
+backend/vaasal.db*
+# user uploads (product / store images, QR codes)
+backend/uploads/
+# python / OS
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

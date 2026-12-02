@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 319" role="img" aria-label="Vaasal - Grocery to Vaasal">
+  <rect width="1024" height="319" fill="#fff6e0"/>
+  <g transform="translate(30 10) scale(3.2)"><path d="M17 86 V47 a33 33 0 0 1 66 0 V86 Z" fill="#1b6b3c"/>
+      <circle cx="50" cy="24" r="5.4" fill="#f5b120"/><circle cx="29.5" cy="31" r="3.4" fill="#f5b120"/><circle cx="70.5" cy="31" r="3.4" fill="#f5b120"/>
+      <text x="50" y="71" text-anchor="middle" font-family="Poppins,'Plus Jakarta Sans',Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="-.5"><tspan fill="#fff6dc">G</tspan><tspan fill="#f5b120">2</tspan><tspan fill="#fff6dc">V</tspan></text>
+      <rect x="5" y="85.5" width="90" height="8" rx="4" fill="#f5b120"/></g>
+  <text x="402" y="140" font-family="Poppins, 'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="116" fill="#1b6b3c" letter-spacing="-2">Vaasal</text>
+  <text x="402" y="214" font-family="'Noto Sans Tamil', 'Tamil Sangam MN', sans-serif" font-weight="600" font-size="46" fill="#1b6b3c">மளிகை உங்கள் வாசலுக்கு</text>
+  <text x="402" y="272" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="25" fill="#7a4b0c" letter-spacing="5">GROCERY TO VAASAL</text>
+</svg>
