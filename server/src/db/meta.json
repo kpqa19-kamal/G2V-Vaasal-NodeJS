@@ -1,0 +1,703 @@
+{
+ "app_settings": {
+  "pk": [
+   "section"
+  ],
+  "cols": {
+   "section": "str",
+   "data": "json",
+   "secrets": "str",
+   "enabled": "bool",
+   "updated_at": "str",
+   "updated_by": "str"
+  }
+ },
+ "audit_logs": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "actor_id": "int",
+   "actor_email": "str",
+   "actor_role": "str",
+   "action": "str",
+   "entity": "str",
+   "entity_id": "str",
+   "detail": "json",
+   "ip": "str",
+   "created_at": "str"
+  }
+ },
+ "categories": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "code": "str",
+   "name": "str",
+   "ta": "str",
+   "emoji": "str",
+   "sort_order": "int",
+   "active": "bool"
+  }
+ },
+ "commission_rate_changes": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "scope": "str",
+   "ref_id": "str",
+   "old_pct": "float",
+   "new_pct": "float",
+   "changed_by": "str",
+   "changed_at": "str",
+   "note": "str"
+  }
+ },
+ "job_runs": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "job": "str",
+   "run_key": "str",
+   "started_at": "str",
+   "finished_at": "str",
+   "status": "str",
+   "detail": "str"
+  }
+ },
+ "notification_log": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "channel": "str",
+   "event": "str",
+   "recipient": "str",
+   "status": "str",
+   "detail": "str",
+   "created_at": "str"
+  }
+ },
+ "order_sequences": {
+  "pk": [
+   "merchant_id",
+   "date_key"
+  ],
+  "cols": {
+   "merchant_id": "str",
+   "date_key": "str",
+   "last_seq": "int"
+  }
+ },
+ "order_status_history": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "order_id": "str",
+   "order_no": "str",
+   "from_status": "str",
+   "to_status": "str",
+   "kind": "str",
+   "changed_by_id": "int",
+   "changed_by_email": "str",
+   "changed_by_name": "str",
+   "changed_by_role": "str",
+   "reason": "str",
+   "changed_at": "str",
+   "ip": "str"
+  }
+ },
+ "otp_codes": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "phone": "str",
+   "code": "str",
+   "expires_at": "int",
+   "used": "bool"
+  }
+ },
+ "payment_methods": {
+  "pk": [
+   "code"
+  ],
+  "cols": {
+   "code": "str",
+   "label": "str",
+   "kind": "str",
+   "logo": "str",
+   "description": "str",
+   "enabled": "bool",
+   "sort_order": "int"
+  }
+ },
+ "pincodes": {
+  "pk": [
+   "pincode"
+  ],
+  "cols": {
+   "pincode": "str",
+   "area": "str",
+   "city": "str",
+   "state": "str",
+   "lat": "float",
+   "lng": "float"
+  }
+ },
+ "plan_versions": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "plan_id": "str",
+   "version": "int",
+   "snapshot": "json",
+   "note": "str",
+   "changed_by": "str",
+   "changed_at": "str"
+  }
+ },
+ "plans": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "name": "str",
+   "price": "int",
+   "cycle": "str",
+   "featured": "bool",
+   "tagline": "str",
+   "limits": "json",
+   "features": "json",
+   "duration_days": "int",
+   "permissions": "json",
+   "limitations": "json",
+   "sort_order": "int",
+   "monthly_base": "float",
+   "discount_pct": "float",
+   "gst_pct": "float",
+   "version": "int",
+   "updated_at": "str",
+   "commission_pct": "float"
+  }
+ },
+ "platform_settings": {
+  "pk": [
+   "key"
+  ],
+  "cols": {
+   "key": "str",
+   "value": "str",
+   "updated_at": "str",
+   "updated_by": "str"
+  }
+ },
+ "retention_runs": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "run_at": "str",
+   "trigger": "str",
+   "archive_after_months": "int",
+   "delete_enabled": "bool",
+   "delete_after_months": "int",
+   "archived_count": "int",
+   "purged_count": "int",
+   "details": "json",
+   "by_user": "str"
+  }
+ },
+ "role_permissions": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "role": "str",
+   "permission": "str"
+  }
+ },
+ "service_areas": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "owner_type": "str",
+   "owner_id": "str",
+   "pincode": "str",
+   "active": "bool"
+  }
+ },
+ "settings_history": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "section": "str",
+   "field": "str",
+   "old_value": "str",
+   "new_value": "str",
+   "is_secret": "bool",
+   "changed_by": "str",
+   "changed_at": "str",
+   "ip": "str"
+  }
+ },
+ "terms": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "version": "str",
+   "title": "str",
+   "body": "str",
+   "published_at": "str",
+   "published_by": "str"
+  }
+ },
+ "terms_acceptances": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "merchant_id": "str",
+   "user_id": "int",
+   "user_email": "str",
+   "version": "str",
+   "context": "str",
+   "accepted_at": "str",
+   "ip": "str"
+  }
+ },
+ "users": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "email": "str",
+   "name": "str",
+   "role": "str",
+   "password_hash": "str",
+   "merchant_id": "str",
+   "rider_id": "str",
+   "address": "str",
+   "area": "str",
+   "phone": "str",
+   "favorite_shop": "str",
+   "pincode": "str",
+   "lat": "float",
+   "lng": "float",
+   "created_at": "datetime",
+   "status": "str",
+   "created_by_id": "int",
+   "last_login": "str",
+   "token_version": "int",
+   "phone_norm": "str",
+   "username": "str",
+   "perm_override": "bool"
+  }
+ },
+ "addresses": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "user_id": "int",
+   "label": "str",
+   "name": "str",
+   "phone": "str",
+   "line1": "str",
+   "area": "str",
+   "city": "str",
+   "pincode": "str",
+   "lat": "float",
+   "lng": "float",
+   "is_default": "bool",
+   "state": "str",
+   "landmark": "str"
+  }
+ },
+ "merchants": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "name": "str",
+   "owner": "str",
+   "area": "str",
+   "phone": "str",
+   "rating": "float",
+   "plan_id": "str",
+   "status": "str",
+   "joined": "str",
+   "login_email": "str",
+   "short_code": "str",
+   "address": "str",
+   "email": "str",
+   "gstin": "str",
+   "logo_url": "str",
+   "upi_id": "str",
+   "upi_qr_url": "str",
+   "upi_note": "str",
+   "pincode": "str",
+   "lat": "float",
+   "lng": "float",
+   "service_radius_km": "float",
+   "accepting_orders": "bool",
+   "delivery_fee": "int",
+   "free_delivery_above": "int",
+   "convenience_fee": "int",
+   "payment_methods": "json",
+   "preferred_discount_pct": "float",
+   "commission_override_pct": "float",
+   "delivery_eta": "str",
+   "plan_start": "str",
+   "plan_expiry": "str",
+   "quota_start": "str",
+   "expiry_reason": "str",
+   "pickup_enabled": "bool",
+   "state": "str"
+  }
+ },
+ "notifications": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "user_id": "int",
+   "order_id": "str",
+   "title": "str",
+   "body": "str",
+   "read": "bool",
+   "created_at": "str"
+  }
+ },
+ "subcategories": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "category_id": "int",
+   "code": "str",
+   "name": "str",
+   "active": "bool"
+  }
+ },
+ "user_permissions": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "user_id": "int",
+   "permission": "str",
+   "granted_by": "int"
+  }
+ },
+ "master_products": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "sku": "str",
+   "name": "str",
+   "ta": "str",
+   "brand": "str",
+   "description": "str",
+   "category_id": "int",
+   "subcategory_id": "int",
+   "unit": "str",
+   "tax_pct": "float",
+   "image_url": "str",
+   "emoji": "str",
+   "keywords": "str",
+   "suggested_price": "int",
+   "active": "bool",
+   "created_by": "int",
+   "created_at": "str",
+   "updated_at": "str"
+  }
+ },
+ "merchant_points": {
+  "pk": [
+   "merchant_id"
+  ],
+  "cols": {
+   "merchant_id": "str",
+   "balance_paise": "int",
+   "credited_paise": "int",
+   "commission_paise": "int",
+   "shortfall_paise": "int",
+   "zero_notified": "bool",
+   "updated_at": "str"
+  }
+ },
+ "monthly_reports": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "report_key": "str",
+   "scope": "str",
+   "merchant_id": "str",
+   "month": "str",
+   "timezone": "str",
+   "data": "json",
+   "version": "int",
+   "generated_at": "str",
+   "generated_by": "str"
+  }
+ },
+ "point_ledger": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "merchant_id": "str",
+   "kind": "str",
+   "points_paise": "int",
+   "balance_after_paise": "int",
+   "ref_type": "str",
+   "ref_id": "str",
+   "idem_key": "str",
+   "note": "str",
+   "created_at": "str",
+   "created_by": "str"
+  }
+ },
+ "preferred_customers": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "merchant_id": "str",
+   "customer_id": "int",
+   "note": "str",
+   "created_at": "str",
+   "created_by_id": "int"
+  }
+ },
+ "riders": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "name": "str",
+   "phone": "str",
+   "vehicle": "str",
+   "zone": "str",
+   "rating": "float",
+   "online": "bool",
+   "pincode": "str",
+   "lat": "float",
+   "lng": "float",
+   "created_by_merchant_id": "str"
+  }
+ },
+ "subscription_payments": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "merchant_id": "str",
+   "plan_id": "str",
+   "amount": "int",
+   "status": "str",
+   "method": "str",
+   "txn_ref": "str",
+   "start_date": "str",
+   "end_date": "str",
+   "created_at": "str",
+   "paid_at": "str",
+   "failure_reason": "str",
+   "billing_cycle": "str",
+   "months": "int",
+   "gross_amount": "float",
+   "discount_pct": "float",
+   "discount_amount": "float",
+   "base_amount": "float",
+   "gst_pct": "float",
+   "gst_amount": "float",
+   "rounding_adjustment": "float",
+   "final_amount": "float",
+   "plan_version": "int",
+   "plan_name": "str",
+   "terms_version": "str",
+   "invoice_no": "str",
+   "tax_type": "str",
+   "place_of_supply": "str",
+   "supplier_state": "str",
+   "cgst_pct": "float",
+   "cgst_amount": "float",
+   "sgst_pct": "float",
+   "sgst_amount": "float",
+   "igst_pct": "float",
+   "igst_amount": "float"
+  }
+ },
+ "unsubscribe_requests": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "merchant_id": "str",
+   "requested_by_id": "int",
+   "requested_by": "str",
+   "reason": "str",
+   "status": "str",
+   "previous_status": "str",
+   "plan_id": "str",
+   "created_at": "str",
+   "processed_at": "str",
+   "processed_by": "str",
+   "admin_note": "str"
+  }
+ },
+ "orders": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "merchant_id": "str",
+   "customer": "str",
+   "customer_email": "str",
+   "area": "str",
+   "address": "str",
+   "phone": "str",
+   "payment": "str",
+   "items": "int",
+   "subtotal": "int",
+   "delivery": "int",
+   "discount": "int",
+   "coupon": "str",
+   "total": "int",
+   "status": "str",
+   "stage": "int",
+   "assigned_to": "str",
+   "placed_at": "str",
+   "lines": "json",
+   "order_no": "str",
+   "pincode": "str",
+   "tax": "int",
+   "staff_id": "int",
+   "staff_name": "str",
+   "convenience_fee": "int",
+   "preferred_pct": "float",
+   "preferred_discount": "int",
+   "commission_pct": "float",
+   "archived": "bool",
+   "archived_at": "str",
+   "purged": "bool",
+   "payment_method": "str",
+   "payment_status": "str",
+   "payment_ref": "str",
+   "idempotency_key": "str",
+   "cancel_reason": "str",
+   "delivery_method": "str",
+   "placed_exact": "str",
+   "customer_id": "int",
+   "customer_phone": "str",
+   "city": "str",
+   "state": "str",
+   "landmark": "str"
+  }
+ },
+ "products": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "str",
+   "name": "str",
+   "ta": "str",
+   "category": "str",
+   "price": "int",
+   "was": "int",
+   "unit": "str",
+   "emoji": "str",
+   "merchant_id": "str",
+   "stock": "int",
+   "tags": "json",
+   "sizes": "json",
+   "keywords": "str",
+   "image_url": "str",
+   "tax_pct": "float",
+   "master_id": "int",
+   "sku": "str",
+   "brand": "str",
+   "description": "str",
+   "subcategory": "str",
+   "purchase_price": "int",
+   "merchant_sku": "str",
+   "created_at": "str",
+   "list_price": "int"
+  }
+ },
+ "commission_transactions": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "order_id": "str",
+   "order_no": "str",
+   "merchant_id": "str",
+   "kind": "str",
+   "base_paise": "int",
+   "pct": "float",
+   "amount_paise": "int",
+   "deducted_paise": "int",
+   "shortfall_paise": "int",
+   "idem_key": "str",
+   "created_at": "str",
+   "created_by": "str"
+  }
+ },
+ "product_imports": {
+  "pk": [
+   "id"
+  ],
+  "cols": {
+   "id": "int",
+   "merchant_id": "str",
+   "master_id": "int",
+   "product_id": "str",
+   "imported_by": "int",
+   "batch_id": "str",
+   "imported_at": "str"
+  }
+ }
+}

@@ -1,0 +1,758 @@
+{
+ "SECTIONS": {
+  "payment": {
+   "title": "Payment Gateway",
+   "icon": "💳",
+   "toggle": "Enable payment gateway (card & UPI payments)",
+   "testable": true,
+   "help": "Card and UPI checkout use the gateway below. Cash on Delivery and store QR payments do not need a gateway. The built-in test gateway moves no real money.",
+   "fields": [
+    {
+     "name": "gateway",
+     "label": "Payment gateway",
+     "type": "select",
+     "default": "test",
+     "choices": [
+      "test",
+      "razorpay",
+      "stripe",
+      "payu",
+      "custom"
+     ],
+     "help": "'test' is the built-in sandbox gateway"
+    },
+    {
+     "name": "merchant_id",
+     "label": "Merchant ID",
+     "type": "text",
+     "default": "",
+     "max": 80
+    },
+    {
+     "name": "mode",
+     "label": "Mode",
+     "type": "select",
+     "default": "test",
+     "choices": [
+      "test",
+      "live"
+     ]
+    },
+    {
+     "name": "webhook_url",
+     "label": "Webhook URL",
+     "type": "url",
+     "default": "",
+     "help": "Give this URL to the gateway: /api/webhooks/payment (signed with the webhook secret)"
+    },
+    {
+     "name": "success_url",
+     "label": "Payment success URL",
+     "type": "url",
+     "default": ""
+    },
+    {
+     "name": "failure_url",
+     "label": "Payment failure URL",
+     "type": "url",
+     "default": ""
+    },
+    {
+     "name": "allow_cod",
+     "label": "Offer Cash on Delivery",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "allow_upi",
+     "label": "Offer UPI",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "allow_card",
+     "label": "Offer Card payments",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "allow_qr",
+     "label": "Offer 'Scan QR code' (store UPI)",
+     "type": "bool",
+     "default": true
+    }
+   ],
+   "secrets": [
+    {
+     "name": "api_key",
+     "label": "API key",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "secret_key",
+     "label": "Secret key",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "webhook_secret",
+     "label": "Webhook signing secret",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  "whatsapp": {
+   "title": "WhatsApp Business",
+   "icon": "💬",
+   "toggle": "Enable WhatsApp notifications",
+   "testable": true,
+   "help": "Messages go through the WhatsApp Cloud API. Placeholders: {order_no} {customer} {store} {status} {total} {payment}.",
+   "fields": [
+    {
+     "name": "business_account_id",
+     "label": "WhatsApp Business Account ID",
+     "type": "text",
+     "default": "",
+     "max": 60
+    },
+    {
+     "name": "phone_number_id",
+     "label": "Phone Number ID",
+     "type": "text",
+     "default": "",
+     "max": 60
+    },
+    {
+     "name": "display_number",
+     "label": "WhatsApp sender number",
+     "type": "text",
+     "default": "8886598822",
+     "max": 15,
+     "help": "The business number registered on the WhatsApp Cloud API (its Phone Number ID goes below)."
+    },
+    {
+     "name": "sender_name",
+     "label": "Message heading",
+     "type": "text",
+     "default": "Vaasal order",
+     "max": 40,
+     "help": "Shown in bold at the top of every WhatsApp message."
+    },
+    {
+     "name": "send_otp",
+     "label": "Send login / reset OTP codes by WhatsApp",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "otp_template",
+     "label": "Approved template name for OTP (optional)",
+     "type": "text",
+     "default": "",
+     "max": 60,
+     "help": "Business-initiated messages need a Meta-approved template. Its body gets the code as {{1}}. Blank = plain text (only delivered inside a 24h chat window)."
+    },
+    {
+     "name": "merchant_template",
+     "label": "Approved template name for merchant new-order alert (optional)",
+     "type": "text",
+     "default": "",
+     "max": 60,
+     "help": "Body variables: {{1}} order no, {{2}} customer, {{3}} total, {{4}} store. Blank = plain text."
+    },
+    {
+     "name": "template_language",
+     "label": "Template language code",
+     "type": "text",
+     "default": "en",
+     "max": 10
+    },
+    {
+     "name": "api_version",
+     "label": "Graph API version",
+     "type": "text",
+     "default": "v19.0",
+     "max": 10
+    },
+    {
+     "name": "webhook_url",
+     "label": "Webhook URL",
+     "type": "url",
+     "default": "",
+     "help": "Callback URL for Meta: /api/webhooks/whatsapp"
+    },
+    {
+     "name": "notify_customers",
+     "label": "Notify customers",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "notify_merchants",
+     "label": "Notify merchants",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "tpl_order_confirmation",
+     "label": "Template: order confirmation",
+     "type": "textarea",
+     "default": "Hi {customer}, your order {order_no} with {store} is placed. Total {total}.",
+     "max": 500
+    },
+    {
+     "name": "tpl_otp",
+     "label": "Template: OTP",
+     "type": "textarea",
+     "default": "{code} is your Vaasal verification code. Valid for {minutes} minutes. Do not share it.",
+     "max": 300
+    },
+    {
+     "name": "tpl_order_status",
+     "label": "Template: order status update",
+     "type": "textarea",
+     "default": "Order {order_no}: {status}.",
+     "max": 500
+    },
+    {
+     "name": "tpl_payment_confirmation",
+     "label": "Template: payment confirmation",
+     "type": "textarea",
+     "default": "Payment for order {order_no} is {payment}. Thank you!",
+     "max": 500
+    },
+    {
+     "name": "tpl_delivery_update",
+     "label": "Template: delivery update",
+     "type": "textarea",
+     "default": "Delivery update for {order_no}: {status}.",
+     "max": 500
+    },
+    {
+     "name": "tpl_order_cancelled",
+     "label": "Template: order cancellation",
+     "type": "textarea",
+     "default": "Order {order_no} has been cancelled.",
+     "max": 500
+    },
+    {
+     "name": "tpl_merchant_new_order",
+     "label": "Template: merchant new order",
+     "type": "textarea",
+     "default": "New order {order_no} from {customer} at {store}. Total {total}.",
+     "max": 500
+    }
+   ],
+   "secrets": [
+    {
+     "name": "access_token",
+     "label": "Access token",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "verify_token",
+     "label": "Webhook verification token",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "app_secret",
+     "label": "App secret (webhook signature)",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  "sms": {
+   "title": "SMS",
+   "icon": "📱",
+   "toggle": "Enable SMS",
+   "testable": true,
+   "help": "The provider endpoint receives a JSON POST: {\"to\", \"sender\", \"message\"} with the API key as a Bearer token (MSG91 style presets are sent as their own format).",
+   "fields": [
+    {
+     "name": "provider",
+     "label": "SMS provider",
+     "type": "select",
+     "default": "generic",
+     "choices": [
+      "generic",
+      "msg91",
+      "textlocal"
+     ]
+    },
+    {
+     "name": "endpoint",
+     "label": "API endpoint",
+     "type": "url",
+     "default": ""
+    },
+    {
+     "name": "sender_id",
+     "label": "Sender ID",
+     "type": "text",
+     "default": "VAASAL",
+     "max": 11
+    },
+    {
+     "name": "otp_expiry_minutes",
+     "label": "OTP validity (minutes)",
+     "type": "number",
+     "default": 5,
+     "min": 1,
+     "max": 15
+    },
+    {
+     "name": "otp_length",
+     "label": "OTP length",
+     "type": "number",
+     "default": 6,
+     "min": 6,
+     "max": 6,
+     "readonly": true,
+     "help": "Fixed at 6 digits"
+    },
+    {
+     "name": "send_otp",
+     "label": "Send OTP codes by SMS",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "notify_customers",
+     "label": "Order SMS to customers",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "tpl_otp",
+     "label": "Template: OTP",
+     "type": "textarea",
+     "default": "{code} is your Vaasal verification code. Valid for {minutes} minutes.",
+     "max": 300
+    },
+    {
+     "name": "tpl_order_confirmation",
+     "label": "Template: order confirmation",
+     "type": "textarea",
+     "default": "Vaasal: order {order_no} placed with {store}. Total {total}.",
+     "max": 300
+    },
+    {
+     "name": "tpl_order_status",
+     "label": "Template: order status",
+     "type": "textarea",
+     "default": "Vaasal: order {order_no} is {status}.",
+     "max": 300
+    }
+   ],
+   "secrets": [
+    {
+     "name": "api_key",
+     "label": "API key",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  "email": {
+   "title": "Email (SMTP)",
+   "icon": "✉️",
+   "toggle": "Enable email notifications",
+   "testable": true,
+   "help": "Used for password-reset codes, order e-mails and test messages.",
+   "fields": [
+    {
+     "name": "smtp_host",
+     "label": "SMTP host",
+     "type": "text",
+     "default": "",
+     "max": 120
+    },
+    {
+     "name": "smtp_port",
+     "label": "SMTP port",
+     "type": "number",
+     "default": 587,
+     "min": 1,
+     "max": 65535
+    },
+    {
+     "name": "username",
+     "label": "Email username",
+     "type": "text",
+     "default": "",
+     "max": 120
+    },
+    {
+     "name": "sender_email",
+     "label": "Sender email",
+     "type": "email",
+     "default": ""
+    },
+    {
+     "name": "sender_name",
+     "label": "Sender name",
+     "type": "text",
+     "default": "Vaasal",
+     "max": 60
+    },
+    {
+     "name": "security",
+     "label": "SSL / TLS",
+     "type": "select",
+     "default": "starttls",
+     "choices": [
+      "none",
+      "starttls",
+      "ssl"
+     ]
+    },
+    {
+     "name": "send_otp",
+     "label": "Send reset codes by email",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "notify_customers",
+     "label": "Order emails to customers",
+     "type": "bool",
+     "default": true
+    }
+   ],
+   "secrets": [
+    {
+     "name": "password",
+     "label": "Email password",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  "maps": {
+   "title": "Google Maps / Location",
+   "icon": "📍",
+   "toggle": "Enable Google Maps integration",
+   "testable": true,
+   "help": "The key stays on the server. Geocoding fills in unknown PIN codes (area, city, state, coordinates) during address checks.",
+   "fields": [
+    {
+     "name": "geocoding_enabled",
+     "label": "Geocoding API (look up unknown PIN codes)",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "places_enabled",
+     "label": "Places API",
+     "type": "bool",
+     "default": false
+    },
+    {
+     "name": "country_restriction",
+     "label": "Restrict lookups to country code",
+     "type": "text",
+     "default": "in",
+     "max": 2
+    },
+    {
+     "name": "default_search_radius_km",
+     "label": "Default store search radius (km)",
+     "type": "number",
+     "default": 10,
+     "min": 1,
+     "max": 50
+    },
+    {
+     "name": "max_search_radius_km",
+     "label": "Maximum store search radius (km)",
+     "type": "number",
+     "default": 50,
+     "min": 1,
+     "max": 100
+    }
+   ],
+   "secrets": [
+    {
+     "name": "api_key",
+     "label": "Google Maps API key",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  "general": {
+   "title": "Application",
+   "icon": "⚙️",
+   "toggle": null,
+   "testable": false,
+   "help": "Name, branding, locale and maintenance mode.",
+   "fields": [
+    {
+     "name": "app_name",
+     "label": "Application name",
+     "type": "text",
+     "default": "Vaasal",
+     "max": 60
+    },
+    {
+     "name": "logo_url",
+     "label": "Application logo",
+     "type": "image",
+     "default": ""
+    },
+    {
+     "name": "favicon_url",
+     "label": "Favicon",
+     "type": "image",
+     "default": ""
+    },
+    {
+     "name": "contact_number",
+     "label": "Contact number",
+     "type": "text",
+     "default": "",
+     "max": 30
+    },
+    {
+     "name": "support_email",
+     "label": "Support email",
+     "type": "email",
+     "default": ""
+    },
+    {
+     "name": "company_address",
+     "label": "Company address",
+     "type": "textarea",
+     "default": "",
+     "max": 300
+    },
+    {
+     "name": "default_country",
+     "label": "Default country",
+     "type": "text",
+     "default": "India",
+     "max": 60
+    },
+    {
+     "name": "default_currency",
+     "label": "Default currency",
+     "type": "select",
+     "default": "INR",
+     "choices": [
+      "INR",
+      "USD",
+      "EUR",
+      "GBP",
+      "AED"
+     ]
+    },
+    {
+     "name": "timezone",
+     "label": "Time zone",
+     "type": "select",
+     "default": "Asia/Kolkata",
+     "choices": [
+      "Asia/Kolkata",
+      "Asia/Dubai",
+      "Asia/Singapore",
+      "Europe/London",
+      "America/New_York",
+      "UTC"
+     ]
+    },
+    {
+     "name": "date_format",
+     "label": "Date format",
+     "type": "select",
+     "default": "DD/MM/YYYY",
+     "choices": [
+      "DD/MM/YYYY",
+      "MM/DD/YYYY",
+      "YYYY-MM-DD"
+     ]
+    },
+    {
+     "name": "app_version",
+     "label": "Application version",
+     "type": "text",
+     "default": "2.0.0",
+     "max": 20
+    },
+    {
+     "name": "maintenance_mode",
+     "label": "Maintenance mode (only admins can use the app)",
+     "type": "bool",
+     "default": false
+    },
+    {
+     "name": "maintenance_message",
+     "label": "Maintenance message",
+     "type": "textarea",
+     "default": "We are updating Vaasal. Please check back shortly.",
+     "max": 300
+    }
+   ],
+   "secrets": []
+  },
+  "tax": {
+   "title": "Tax & Subscription",
+   "icon": "🧾",
+   "toggle": null,
+   "testable": false,
+   "custom": true,
+   "help": "GST applies to subscription payments only. Same state as the platform: CGST + SGST. Another state: IGST (the combined rate). Plans, prices and validity are managed under Subscription Plans.",
+   "fields": [
+    {
+     "name": "cgst_rate",
+     "label": "CGST rate (%)",
+     "type": "number",
+     "default": 9,
+     "min": 0,
+     "max": 25,
+     "step": "0.01"
+    },
+    {
+     "name": "sgst_rate",
+     "label": "SGST rate (%)",
+     "type": "number",
+     "default": 9,
+     "min": 0,
+     "max": 25,
+     "step": "0.01"
+    },
+    {
+     "name": "igst_rate",
+     "label": "IGST rate (%)",
+     "type": "number",
+     "default": 18,
+     "readonly": true,
+     "help": "CGST + SGST"
+    },
+    {
+     "name": "supplier_state",
+     "label": "Platform state (place of supply)",
+     "type": "text",
+     "default": "Tamil Nadu",
+     "max": 40
+    },
+    {
+     "name": "supplier_gstin",
+     "label": "Platform GSTIN",
+     "type": "text",
+     "default": "",
+     "max": 15
+    },
+    {
+     "name": "invoice_prefix",
+     "label": "Tax invoice number prefix",
+     "type": "text",
+     "default": "VSI",
+     "max": 10
+    },
+    {
+     "name": "invoice_footer",
+     "label": "Tax invoice footer note",
+     "type": "textarea",
+     "default": "",
+     "max": 300
+    }
+   ],
+   "secrets": []
+  },
+  "delivery": {
+   "title": "Delivery",
+   "icon": "🛵",
+   "toggle": null,
+   "testable": false,
+   "help": "Defaults for new merchants and platform-wide delivery rules.",
+   "fields": [
+    {
+     "name": "delivery_enabled",
+     "label": "Home delivery available (off = store pickup only)",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "default_delivery_fee",
+     "label": "Default delivery charge (₹)",
+     "type": "number",
+     "default": 29,
+     "min": 0,
+     "max": 1000
+    },
+    {
+     "name": "default_free_above",
+     "label": "Free delivery above (₹)",
+     "type": "number",
+     "default": 499,
+     "min": 0,
+     "max": 100000
+    },
+    {
+     "name": "require_online_partner",
+     "label": "Only online delivery partners can be assigned",
+     "type": "bool",
+     "default": false
+    },
+    {
+     "name": "allow_unlisted_pin",
+     "label": "Accept PIN codes missing from the PIN directory when a merchant serves them",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "name": "notify_statuses",
+     "label": "Notify customers (WhatsApp / SMS / email) when an order becomes",
+     "type": "multi",
+     "default": [
+      "confirmed",
+      "packing",
+      "out",
+      "delivered",
+      "cancelled"
+     ],
+     "choices": [
+      "confirmed",
+      "packing",
+      "out",
+      "delivered",
+      "cancelled"
+     ]
+    }
+   ],
+   "secrets": []
+  }
+ },
+ "SECTION_ORDER": [
+  "payment",
+  "whatsapp",
+  "sms",
+  "email",
+  "maps",
+  "general",
+  "tax",
+  "delivery"
+ ],
+ "DEFAULT_ENABLED": {
+  "payment": true
+ },
+ "CURRENCIES": {
+  "INR": "₹",
+  "USD": "$",
+  "EUR": "€",
+  "GBP": "£",
+  "AED": "AED "
+ },
+ "STATUS_CHOICES": [
+  "confirmed",
+  "packing",
+  "out",
+  "delivered",
+  "cancelled"
+ ]
+}

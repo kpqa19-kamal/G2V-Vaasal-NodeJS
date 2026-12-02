@@ -1,0 +1,320 @@
+{
+ "ROLES": [
+  "superadmin",
+  "admin",
+  "merchant",
+  "staff",
+  "rider",
+  "customer"
+ ],
+ "ROLE_LABELS": {
+  "superadmin": "Super Admin",
+  "admin": "Admin",
+  "merchant": "Merchant",
+  "staff": "Staff",
+  "rider": "Delivery Partner",
+  "customer": "Customer"
+ },
+ "PERMISSIONS": {
+  "catalog.view": "View the Master Product Catalogue",
+  "catalog.manage": "Add, edit and delete master products",
+  "categories.manage": "Manage categories and subcategories",
+  "merchants.view": "View merchant records",
+  "merchants.manage": "Edit merchant records",
+  "customers.view": "View customers",
+  "customers.manage": "Edit and delete customers",
+  "riders.view": "View delivery partners",
+  "riders.manage": "Manage delivery partners",
+  "orders.view": "View orders",
+  "reports.view": "View reports and application data",
+  "transactions.view": "View transactions and payment records",
+  "admins.manage": "Create, edit, suspend and delete Admin accounts",
+  "staff.manage_all": "Manage staff accounts of every merchant",
+  "subscriptions.manage": "Manage subscriptions and subscription plans",
+  "settings.manage": "Manage application settings (GST, payment, terms)",
+  "roles.manage": "Manage role permissions",
+  "accounts.status": "Activate, deactivate or suspend accounts",
+  "audit.view": "View the audit log",
+  "users.manage": "Register, edit, suspend, reset and delete any user",
+  "products.write": "Add, edit, delete products and manage price / stock",
+  "products.import": "Import products from the Master Catalogue",
+  "orders.manage": "Manage orders (status, assignment, payment marking)",
+  "staff.manage": "Register and manage staff accounts",
+  "riders.register": "Register and manage delivery partners",
+  "payments.manage": "Initiate and manage payments / subscriptions",
+  "payments.view": "View payment records",
+  "bills.view": "View bills and invoices",
+  "store.settings": "Manage store settings",
+  "delivery.track": "Track deliveries",
+  "preferred.manage": "Manage Preferred Customers and their discount",
+  "points.view": "View subscription points and commission",
+  "store.unsubscribe": "Unsubscribe the store from the portal",
+  "commission.manage": "Set commission rates and adjust merchant points",
+  "retention.manage": "Configure order archival / retention",
+  "orders.place": "Place orders",
+  "addresses.manage": "Manage own delivery addresses",
+  "deliveries.view": "View assigned deliveries",
+  "deliveries.update": "Update delivery status"
+ },
+ "ADMIN_GRANTABLE": [
+  "catalog.view",
+  "catalog.manage",
+  "categories.manage",
+  "merchants.view",
+  "merchants.manage",
+  "customers.view",
+  "customers.manage",
+  "riders.view",
+  "riders.manage",
+  "orders.view",
+  "reports.view",
+  "transactions.view"
+ ],
+ "SUPERADMIN_ONLY": [
+  "admins.manage",
+  "staff.manage_all",
+  "subscriptions.manage",
+  "settings.manage",
+  "roles.manage",
+  "accounts.status",
+  "audit.view",
+  "users.manage",
+  "commission.manage",
+  "retention.manage"
+ ],
+ "MERCHANT_PERMS": [
+  "products.write",
+  "products.import",
+  "orders.manage",
+  "staff.manage",
+  "riders.register",
+  "payments.manage",
+  "payments.view",
+  "bills.view",
+  "store.settings",
+  "delivery.track",
+  "reports.view",
+  "orders.view",
+  "preferred.manage",
+  "points.view",
+  "store.unsubscribe"
+ ],
+ "STAFF_PERMS": [
+  "orders.view",
+  "bills.view",
+  "payments.view",
+  "delivery.track"
+ ],
+ "RIDER_PERMS": [
+  "deliveries.view",
+  "deliveries.update"
+ ],
+ "CUSTOMER_PERMS": [
+  "orders.place",
+  "addresses.manage"
+ ],
+ "MERCHANT_STAFF_GRANTABLE": [
+  "orders.view",
+  "orders.manage",
+  "bills.view",
+  "payments.view",
+  "delivery.track",
+  "reports.view"
+ ],
+ "ROLE_DEFAULTS": {
+  "merchant": [
+   "products.write",
+   "products.import",
+   "orders.manage",
+   "staff.manage",
+   "riders.register",
+   "payments.manage",
+   "payments.view",
+   "bills.view",
+   "store.settings",
+   "delivery.track",
+   "reports.view",
+   "orders.view",
+   "preferred.manage",
+   "points.view",
+   "store.unsubscribe"
+  ],
+  "staff": [
+   "orders.view",
+   "bills.view",
+   "payments.view",
+   "delivery.track"
+  ],
+  "rider": [
+   "deliveries.view",
+   "deliveries.update"
+  ],
+  "admin": [
+   "catalog.view",
+   "catalog.manage",
+   "categories.manage",
+   "merchants.view",
+   "merchants.manage",
+   "customers.view",
+   "customers.manage",
+   "riders.view",
+   "riders.manage",
+   "orders.view",
+   "reports.view",
+   "transactions.view"
+  ]
+ },
+ "STAFF_FORBIDDEN": [
+  "accounts.status",
+  "admins.manage",
+  "audit.view",
+  "commission.manage",
+  "payments.manage",
+  "points.view",
+  "preferred.manage",
+  "products.import",
+  "products.write",
+  "retention.manage",
+  "riders.register",
+  "roles.manage",
+  "settings.manage",
+  "staff.manage",
+  "staff.manage_all",
+  "store.settings",
+  "store.unsubscribe",
+  "subscriptions.manage",
+  "users.manage"
+ ],
+ "ROLE_ASSIGNABLE": {
+  "admin": [
+   "catalog.manage",
+   "catalog.view",
+   "categories.manage",
+   "customers.manage",
+   "customers.view",
+   "merchants.manage",
+   "merchants.view",
+   "orders.view",
+   "reports.view",
+   "riders.manage",
+   "riders.view",
+   "transactions.view"
+  ],
+  "staff": [
+   "bills.view",
+   "delivery.track",
+   "orders.manage",
+   "orders.view",
+   "payments.view",
+   "reports.view"
+  ],
+  "merchant": [
+   "bills.view",
+   "delivery.track",
+   "orders.manage",
+   "orders.view",
+   "payments.manage",
+   "payments.view",
+   "points.view",
+   "preferred.manage",
+   "products.import",
+   "products.write",
+   "reports.view",
+   "riders.register",
+   "staff.manage",
+   "store.settings",
+   "store.unsubscribe"
+  ],
+  "rider": [
+   "deliveries.update",
+   "deliveries.view"
+  ]
+ },
+ "ADMIN_RULES": [
+  [
+   "^/api/merchants(/[^/]+)?$",
+   [
+    "GET"
+   ],
+   "merchants.view"
+  ],
+  [
+   "^/api/merchants(/[^/]+)?$",
+   [
+    "PUT"
+   ],
+   "merchants.manage"
+  ],
+  [
+   "^/api/admin/customers",
+   [
+    "GET"
+   ],
+   "customers.view"
+  ],
+  [
+   "^/api/admin/customers",
+   [
+    "DELETE",
+    "PUT"
+   ],
+   "customers.manage"
+  ],
+  [
+   "^/api/riders(/[^/]+)?$",
+   [
+    "GET"
+   ],
+   "riders.view"
+  ],
+  [
+   "^/api/riders(/[^/]+)?$",
+   [
+    "DELETE",
+    "POST",
+    "PUT"
+   ],
+   "riders.manage"
+  ],
+  [
+   "^/api/orders",
+   [
+    "GET"
+   ],
+   "orders.view"
+  ],
+  [
+   "^/api/subscription/history$",
+   [
+    "GET"
+   ],
+   "transactions.view"
+  ],
+  [
+   "^/api/uploads$",
+   [
+    "POST"
+   ],
+   "catalog.manage"
+  ],
+  [
+   "^/api/translate$",
+   [
+    "GET"
+   ],
+   "catalog.manage"
+  ]
+ ],
+ "STAFF_GET_RULES": [
+  "^/api/orders(/[^/]+)?$",
+  "^/api/orders/[^/]+/(invoice|invoice\\.pdf|history|pay-info|riders)$",
+  "^/api/riders$",
+  "^/api/merchants/[^/]+$",
+  "^/api/merchants/me/dashboard$",
+  "^/api/subscription/history$",
+  "^/api/subscription/[^/]+/invoice(\\.pdf)?$"
+ ],
+ "STAFF_MANAGE_RULES": [
+  "^/api/orders/[^/]+/(status|advance|stage|assign)$"
+ ]
+}
